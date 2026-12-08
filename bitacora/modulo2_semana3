@@ -1,0 +1,63 @@
+# Bitácora · Módulo 2 · Semana 3
+
+## 1. Qué hice
+- **Lecturas:** Harris, caps. 8 (*Why People Trade*) y 17 (*Arbitrage*).
+- **Repasos:** hedging (Jack y Apple, beta), arbitraje puro contra especulativo, riesgos del arbitrajista (LTCM)
+  y las cuatro familias de firmas quant.
+- **Estadística desde cero:** hipótesis nula, error estándar, *t*, valor p, prueba de Welch, pruebas múltiples
+  y Bonferroni.
+- **Código** (`modulo2/fin_de_mes.ipynb`): ¿SPY se comporta distinto el último día del mes? Prueba *t* para cada día
+  hábil del mes y prueba fuera de muestra (2006–2015 contra 2016–2026).
+- **Laptop del trabajo:** cloné el repo, armé el venv y volví a bajar los precios con yfinance.
+
+## 2. Qué aprendí
+1. **Los mercados existen gracias a los utilitarian traders** (inversionistas, hedgers, gamblers, fledglings).
+   Los profit-motivated solo ganan si ellos operan. Hoy soy un *fledgling*.
+2. **Hedging:** la beta es la pendiente de regresar el activo contra el mercado. Para cubrirme vendo β × mi posición
+   del índice, y me queda solo el alfa: la parte que de verdad sé predecir.
+3. **Arbitraje:** solo se opera fuera de los *arbitrage bounds* (los costos). El puro tiene un mecanismo que obliga
+   a converger; el especulativo no. Riesgos: implementación (operar primero la pata ilíquida), basis (con apalancamiento
+   te sacan en el peor momento) y modelo.
+4. **Un edge necesita una respuesta a "¿por qué existe y por qué nadie lo ha eliminado?"**. Una prima por riesgo
+   sobrevive aunque sea conocida; un error de comportamiento se arbitra hasta los costos.
+5. **Estadística:** el valor p es la probabilidad de ver algo así de extremo *si no hubiera efecto*, no la probabilidad
+   de que el efecto sea real. Con muchas pruebas, algo siempre sale "significativo".
+
+## 3. Predicciones contra resultados
+| Predicción | Qué salió | ¿Acerté? |
+|---|---|---|
+| Último día del mes contra los demás | No la escribí antes de calcular. Salió −0.045% contra +0.053%, *t* = −1.47, p = 0.14 | — |
+| De 23 días, cuántos con \|t\| > 2 por azar: 0 o 1 (esperanza ≈ 1) | 1: el día 13 (*t* = −2.25, p = 0.025) | Sí |
+| Si el día 13 es real, debería verse parecido en las dos mitades | 2006–2015: +0.013% (*t* = −0.20). 2016–2026: −0.217% (*t* = −3.27) | Patrón de suerte |
+| El mejor día de la 1.ª mitad, probado en la 2.ª, tendría *t* ≈ 0 | Día 23 (n = 11, *t* = +1.93) → en la 2.ª mitad *t* = −0.64, p = 0.54 | Sí |
+
+## 4. Qué me sorprendió
+- Que el último día del mes saliera más bajo que los demás, al revés de lo que suponía el ejemplo.
+- Que saliera exactamente un día "significativo", como predecía la cuenta de pruebas múltiples.
+- Que el "mejor" día de la primera mitad fuera el que tenía menos datos (n = 11).
+- Lo fácil que es engañarse: el día 13 tiene p = 0.001 en la segunda mitad y aun así no es evidencia confiable.
+
+## 5. Errores que cometí (repasar antes del examen)
+- **Saltarme las predicciones** antes de calcular, varias veces.
+- **Cap. 8:** olvidé a los inversionistas y a los hedgers entre quienes aceptan perder operando.
+  Confundí "desaparecen los informados" con "desaparecen los no informados".
+- **Arbitraje:** dije que se opera primero la pata líquida. Es al revés.
+- **Estadística:** quería exigir significancia en ambas mitades (con la mitad de datos, un efecto real da *t* ≈ 1.6).
+  Buscar otra vez el máximo en la segunda mitad no es fuera de muestra: es *data mining* de nuevo.
+- **Python:** `ret.dropna()` sin asignar; `np.std` sin `ddof=1`; `append` sin paréntesis ni comas;
+  rutas relativas (`data/`) en lugar de construirlas desde `ROOT`; copiar `<archivos>` literal en git.
+
+## 6. Números que quiero recordar
+- **SE = σ / √n.** Con σ = 1.2% diario, un efecto de 0.08% necesita ~75 años de datos para llegar a *t* = 2.
+- **21 pruebas al 5%:** 66% de que al menos una salga significativa; esperanza ≈ 1.
+- **El máximo de 23 |t| sin efecto real** suele rondar **2.2**.
+- **Bonferroni con 23 pruebas:** p < 0.0022, más o menos |t| > 3.06.
+- **McLean y Pontiff (2016):** los rendimientos de 97 anomalías publicadas caen 26% fuera de muestra
+  y 58% después de publicarse.
+- **LTCM:** unas 30 veces apalancado; una caída de ~3.3% borraba su capital.
+- **Jack con β = 1.3:** $715,000 de futuros ≈ 2.6 contratos.
+
+## 7. Qué me gustaría probar
+- **Prueba de permutación** para el último día del mes: ¿da un valor p cercano al 14%? (Pendiente, después del examen.)
+- **Revisar el día 13 con datos de 2027 en adelante**, sin tocar nada más.
+- Probar el efecto de fin de mes en otros ETFs, contando todas las pruebas que haga y corrigiendo por ellas.
